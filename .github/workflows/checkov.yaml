@@ -1,0 +1,27 @@
+name: Checkov
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  checkov:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
+
+      - name: Test with Checkov
+        id: checkov
+        uses: bridgecrewio/checkov-action@db08ff1b79b9dd4f867e4326eb31be5d7000023a #v12.3145.0
+        with:
+          directory: terraform/
+          framework: terraform
+          output_format: sarif
+          config_file: automation/checkov.yaml
